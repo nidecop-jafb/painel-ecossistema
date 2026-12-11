@@ -145,8 +145,12 @@ td.mono { font-family: var(--mono); }
 </div>
 
 <div class="card" id="teEscolha" hidden>
-  <strong>Qual trabalho o estudante entregou?</strong>
+  <strong>O que o estudante entregou?</strong>
+  <div class="criterios"><strong>Prazo estendido:</strong> todas as atividades das Etapas 1 e 2 s&atilde;o recebidas
+    como <strong>no prazo</strong> at&eacute; as 14h de ter&ccedil;a-feira, 16/12/2026.</div>
   <div class="te-escolha">
+    <button class="btn" onclick="abrirFA()">Folha de Atividades (FA)
+      <span>T01 a T10 &mdash; Etapas 1 e 2.</span></button>
     <button class="btn" onclick="abrirTE('TE2-2')">TR2-1
       <span>Resolu&ccedil;&atilde;o pela RCP (5 passos) das quest&otilde;es erradas na Parte 1 da prova escrita da Etapa 2 (no caderno da prova).</span></button>
     <button class="btn" onclick="abrirTE('TE2')">TR2-2
@@ -198,6 +202,7 @@ td.mono { font-family: var(--mono); }
       <label><input type="radio" name="situacao" value="atestado medico"> Atestado M&eacute;dico</label>
     </div>
     <div class="criterios">
+      <strong>Prazo estendido:</strong> todas as atividades das Etapas 1 e 2 entregues at&eacute; as 14h de ter&ccedil;a-feira, 16/12/2026, s&atilde;o <strong>no prazo</strong>.<br>
       <strong>Crit&eacute;rios</strong> &mdash; <strong>No prazo:</strong> entrega at&eacute; a data-limite da trilha &middot;
       <strong>Atraso de at&eacute; 1 semana:</strong> 1 a 7 dias ap&oacute;s o prazo &middot;
       <strong>Atraso de mais de 1 semana:</strong> acima de 7 dias &middot;
@@ -312,11 +317,13 @@ var registros = [];
 function cfg() { return CFG[disciplina]; }
 
 /* Trabalho de Etapa (F34): trilha 'TE2' da FC1, OA 'TE', uma marca por questao. */
-var TE = { TE2: { prazo: '2026-11-26', prazoTxt: 'quinta-feira, 26/11/2026', nome: 'TR2-2 (resolução pela RCP das 6 questões ligadas à prova escrita da Etapa 2)',
+/* Prazo estendido (autor, 2026-12-11): Etapas 1 e 2 ate 16/12/2026 14h (vale para FA e TE). */
+var PRAZO_E12 = { dia: '2026-12-16', hora: 14, txt: 'terça-feira, 16/12/2026, até as 14h' };
+var TE = { TE2: { prazo: PRAZO_E12.dia, prazoTxt: PRAZO_E12.txt, nome: 'TR2-2 (resolução pela RCP das 6 questões ligadas à prova escrita da Etapa 2)',
   questoes: ['O encontro na estrada da mina', 'A Estrada Real de bicicleta', 'O minério na correia transportadora',
              'A gaiola da mina subterrânea', 'O para-choque de mola da galeria', 'A mochila no ônibus'] },
   /* F35: TE2-2 = so as questoes erradas na Parte 1 da PE2 (ou da 2.a chamada), carregadas pelo RA. */
-  'TE2-2': { prazo: '2026-11-26', prazoTxt: 'quinta-feira, 26/11/2026', nome: 'TR2-1 (resolução pela RCP das questões erradas na Parte 1 da prova escrita da Etapa 2)',
+  'TE2-2': { prazo: PRAZO_E12.dia, prazoTxt: PRAZO_E12.txt, nome: 'TR2-1 (resolução pela RCP das questões erradas na Parte 1 da prova escrita da Etapa 2)',
     dinamico: true, questoes: [] } };
 /* Titulos das questoes da Parte 1, na ordem da versao A (indice = numero A - 1). */
 var TITULOS_P1 = {
@@ -409,8 +416,7 @@ function totalTE() {
 function sugerirPrazoTE() {
   var te = teAtual();
   if (!te) return;
-  var d = document.getElementById('dataEntrega').value;
-  var v = d && d > te.prazo ? 'fora do prazo' : 'no prazo';
+  var v = noPrazoE12() ? 'no prazo' : 'fora do prazo';
   document.querySelector('input[name="situacaoTE"][value="' + v + '"]').checked = true;
 }
 
@@ -461,6 +467,22 @@ function chaveInvalida(msg) {
 function mostrarEscolhaTE() {
   document.getElementById('teEscolha').hidden = false;
   document.getElementById('cardForm').hidden = true;
+}
+
+/* Data da entrega dentro do prazo estendido das Etapas 1 e 2 (dia 16/12 so ate as 14h). */
+function noPrazoE12() {
+  var d = document.getElementById('dataEntrega').value;
+  if (!d || d < PRAZO_E12.dia) return true;
+  if (d > PRAZO_E12.dia) return false;
+  var hoje = new Date(), iso = hoje.getFullYear() + '-' + ('0' + (hoje.getMonth() + 1)).slice(-2) + '-' + ('0' + hoje.getDate()).slice(-2);
+  return iso !== PRAZO_E12.dia || hoje.getHours() < PRAZO_E12.hora;
+}
+
+/* Folha de Atividades da FC1 a partir da escolha inicial (link pessoal da monitora). */
+function abrirFA() {
+  setDisciplina('FC1');
+  ['trilha', 'rTrilha'].forEach(function (id) { document.getElementById(id).value = 'T01'; });
+  atualizarModo();
 }
 
 function abrirTE(t) {
@@ -819,7 +841,7 @@ function carregarAcomp() {
       renderAcomp();
       document.getElementById('metaAcomp').textContent =
         'Atualizado às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) +
-        ' · prazo: quinta-feira, 26/11/2026';
+        ' · prazo: ' + PRAZO_E12.txt;
     })
     .catch(function () { document.getElementById('metaAcomp').textContent = 'Sem conexão com a planilha.'; })
     .finally(function () { btn.disabled = false; });
@@ -884,7 +906,7 @@ function msgTurma(t) {
   if (p2) partes.push(p2 + (p2 === 1 ? ' ainda não entregou' : ' ainda não entregaram') +
     ' o *TR2-2* (resolução pela RCP das 6 questões ligadas à prova escrita)');
   return cab + ' 📌\nPessoal, ' + partes.join(' e ') + '.\n' +
-    'Quem falta: leve até *quinta-feira, 26/11*, na Monitoria.\nProf. Julio';
+    'Quem falta: leve até *terça-feira, 16/12, até as 14h*, na Monitoria.\nProf. Julio';
 }
 
 function copiarMsgTurma(i) {
