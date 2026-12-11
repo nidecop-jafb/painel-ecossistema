@@ -147,7 +147,7 @@ td.mono { font-family: var(--mono); }
 <div class="card" id="teEscolha" hidden>
   <strong>O que o estudante entregou?</strong>
   <div class="criterios"><strong>Prazo estendido:</strong> todas as atividades das Etapas 1 e 2 s&atilde;o recebidas
-    como <strong>no prazo</strong> at&eacute; as 14h de ter&ccedil;a-feira, 16/12/2026.</div>
+    como <strong>no prazo</strong> at&eacute; as 14h de quarta-feira, 16/12/2026.</div>
   <div class="te-escolha">
     <button class="btn" onclick="abrirFA()">Folha de Atividades (FA)
       <span>T01 a T10 &mdash; Etapas 1 e 2.</span></button>
@@ -202,7 +202,7 @@ td.mono { font-family: var(--mono); }
       <label><input type="radio" name="situacao" value="atestado medico"> Atestado M&eacute;dico</label>
     </div>
     <div class="criterios">
-      <strong>Prazo estendido:</strong> todas as atividades das Etapas 1 e 2 entregues at&eacute; as 14h de ter&ccedil;a-feira, 16/12/2026, s&atilde;o <strong>no prazo</strong>.<br>
+      <strong>Prazo estendido:</strong> todas as atividades das Etapas 1 e 2 entregues at&eacute; as 14h de quarta-feira, 16/12/2026, s&atilde;o <strong>no prazo</strong>.<br>
       <strong>Crit&eacute;rios</strong> &mdash; <strong>No prazo:</strong> entrega at&eacute; a data-limite da trilha &middot;
       <strong>Atraso de at&eacute; 1 semana:</strong> 1 a 7 dias ap&oacute;s o prazo &middot;
       <strong>Atraso de mais de 1 semana:</strong> acima de 7 dias &middot;
@@ -318,7 +318,7 @@ function cfg() { return CFG[disciplina]; }
 
 /* Trabalho de Etapa (F34): trilha 'TE2' da FC1, OA 'TE', uma marca por questao. */
 /* Prazo estendido (autor, 2026-12-11): Etapas 1 e 2 ate 16/12/2026 14h (vale para FA e TE). */
-var PRAZO_E12 = { dia: '2026-12-16', hora: 14, txt: 'terça-feira, 16/12/2026, até as 14h' };
+var PRAZO_E12 = { dia: '2026-12-16', hora: 14, txt: 'quarta-feira, 16/12/2026, até as 14h' };
 var TE = { TE2: { prazo: PRAZO_E12.dia, prazoTxt: PRAZO_E12.txt, nome: 'TR2-2 (resolução pela RCP das 6 questões ligadas à prova escrita da Etapa 2)',
   questoes: ['O encontro na estrada da mina', 'A Estrada Real de bicicleta', 'O minério na correia transportadora',
              'A gaiola da mina subterrânea', 'O para-choque de mola da galeria', 'A mochila no ônibus'] },
@@ -906,7 +906,7 @@ function msgTurma(t) {
   if (p2) partes.push(p2 + (p2 === 1 ? ' ainda não entregou' : ' ainda não entregaram') +
     ' o *TR2-2* (resolução pela RCP das 6 questões ligadas à prova escrita)');
   return cab + ' 📌\nPessoal, ' + partes.join(' e ') + '.\n' +
-    'Quem falta: leve até *terça-feira, 16/12, até as 14h*, na Monitoria.\nProf. Julio';
+    'Quem falta: leve até *quarta-feira, 16/12, até as 14h*, na Monitoria.\nProf. Julio';
 }
 
 function copiarMsgTurma(i) {
