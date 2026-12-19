@@ -1006,9 +1006,14 @@ a.pill:hover { opacity: .7; text-decoration: underline; }
   font:600 14px/1.4 system-ui,sans-serif; padding:8px 16px; text-align:center; }
 </style>
 <div id="sync-faixa" role="alert"></div>
-<script src="sync-status.js" onerror="void 0"></script>
 <script>
 (function () {
+  if (location.protocol === 'file:') return;
+  var el = document.createElement('script');   /* sem cache: o GitHub Pages guarda 10 min */
+  el.src = 'sync-status.js?t=' + Date.now();
+  el.onload = mostrar;
+  document.head.appendChild(el);
+function mostrar() {
   var s = window.SYNC_STATUS; if (!s || !s.ultima_ok) return;
   var ok = new Date(s.ultima_ok), agora = new Date();
   var falhou = s.falha && new Date(s.falha) > ok;
@@ -1020,6 +1025,7 @@ a.pill:hover { opacity: .7; text-decoration: underline; }
                           : 'Painel sem sincronizar h\u00e1 mais de 10 h')
                   + ' \u2014 \u00faltima sincroniza\u00e7\u00e3o boa: ' + fmt(ok) + '. Os dados podem estar desatualizados.';
   f.style.display = 'block';
+}
 })();
 </script>
 <!-- AUTO:SYNC:FIM -->
@@ -2878,8 +2884,8 @@ function preFiltrar(tipo, valor, btn) {
 }
 </script>
 <div class="pre-filtros"><span>Escopo:</span><button type="button" data-f="escopo" class="ativo" onclick="preFiltrar('escopo', 'todos', this)">Todos</button><button type="button" data-f="escopo" onclick="preFiltrar('escopo', 'disciplina', this)">Disciplinas</button><button type="button" data-f="escopo" onclick="preFiltrar('escopo', 'projeto', this)">Projetos (27)</button><span>Status:</span><button type="button" data-f="status" class="ativo" onclick="preFiltrar('status', 'todos', this)">Todos</button><button type="button" data-f="status" onclick="preFiltrar('status', 'rascunho', this)">Rascunho</button><button type="button" data-f="status" onclick="preFiltrar('status', 'aprovado', this)">Aprovado</button><button type="button" data-f="status" onclick="preFiltrar('status', 'executado', this)">Executado</button><span id="preFiltroConta">431 na lista</span></div>
-<details class="pre-brief" data-escopo="disciplina" data-status="aprovado">
-<summary><span class="pre-status pre-aprovado">APROVADO</span>painel &middot; Sincronização do Painel do Ecossistema (correção mínima)<span class="pre-selo">FC1</span><span class="pre-meta">2026-12-19</span></summary>
+<details class="pre-brief" data-escopo="disciplina" data-status="executado">
+<summary><span class="pre-status pre-executado">EXECUTADO</span>painel &middot; Sincronização do Painel do Ecossistema (correção mínima)<span class="pre-selo">FC1</span><span class="pre-meta">2026-12-19</span></summary>
 <div class="pre-corpo"><strong style="color:var(--texto);">Objetivo:</strong> Corrigir o mínimo na sincronização automática do Painel (`sincronizar_painel_auto.py` + 3 tarefas do Agendador) para que ela grave só na principal (main), não perca rodadas e avise quando falhar, mantendo o painel atual de pé até o painel novo (alvo futuro, depois da aprovação do Projeto Executivo v3 da FC1).<br><strong style="color:var(--texto);">Execu&ccedil;&atilde;o:</strong> Modelo: Opus 5.5 · Esforço: médio · Skill: nenhuma <span style="color:var(--ouro);">&#9888; tem decis&otilde;es em aberto</span><br><span style="font-family:var(--mono);font-size:11px;">3_Estudio/TMI_01_FC1_Fisica_Conceitual_1/_planejamento/_pre/PRE-painel-sincronizacao-2026-12-19.md</span><br><button type="button" class="pre-acao" onclick="prePromptAprovarSo('3_Estudio/TMI_01_FC1_Fisica_Conceitual_1/_planejamento/_pre/PRE-painel-sincronizacao-2026-12-19.md', this)">&#10003; Aprovar</button><button type="button" class="pre-acao" onclick="prePromptAprovar('3_Estudio/TMI_01_FC1_Fisica_Conceitual_1/_planejamento/_pre/PRE-painel-sincronizacao-2026-12-19.md', this)">&#10003; Aprovar e executar</button><button type="button" class="pre-acao" onclick="prePromptEditar('3_Estudio/TMI_01_FC1_Fisica_Conceitual_1/_planejamento/_pre/PRE-painel-sincronizacao-2026-12-19.md', this)">&#9998; Copiar prompt de edi&ccedil;&atilde;o</button><a class="pre-acao" style="text-decoration:none;display:inline-block;" href="vscode://file/G:/JA2026/3_Estudio/TMI_01_FC1_Fisica_Conceitual_1/_planejamento/_pre/PRE-painel-sincronizacao-2026-12-19.md" title="Abrir no VS Code">&#128196; Abrir o .md</a></div>
 </details>
 <details class="pre-brief" data-escopo="disciplina" data-status="aprovado">
