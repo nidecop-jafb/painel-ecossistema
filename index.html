@@ -1000,6 +1000,29 @@ a.pill:hover { opacity: .7; text-decoration: underline; }
 </style>
 </head>
 <body data-pagina="inicio">
+<!-- AUTO:SYNC:INICIO -->
+<style>
+#sync-faixa { display:none; position:sticky; top:0; z-index:9999; background:#B3261E; color:#fff;
+  font:600 14px/1.4 system-ui,sans-serif; padding:8px 16px; text-align:center; }
+</style>
+<div id="sync-faixa" role="alert"></div>
+<script src="sync-status.js" onerror="void 0"></script>
+<script>
+(function () {
+  var s = window.SYNC_STATUS; if (!s || !s.ultima_ok) return;
+  var ok = new Date(s.ultima_ok), agora = new Date();
+  var falhou = s.falha && new Date(s.falha) > ok;
+  var velha = (agora - ok) > 10 * 3600 * 1000;
+  if (!falhou && !velha) return;
+  function fmt(d) { return d.toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}); }
+  var f = document.getElementById('sync-faixa');
+  f.textContent = (falhou ? 'Sincroniza\u00e7\u00e3o do painel falhou (etapa ' + (s.etapa || '?') + ') em ' + fmt(new Date(s.falha))
+                          : 'Painel sem sincronizar h\u00e1 mais de 10 h')
+                  + ' \u2014 \u00faltima sincroniza\u00e7\u00e3o boa: ' + fmt(ok) + '. Os dados podem estar desatualizados.';
+  f.style.display = 'block';
+})();
+</script>
+<!-- AUTO:SYNC:FIM -->
 <div class="shell">
   <!-- HEADER -->
   <header class="header" style="grid-column:1/-1;">
@@ -2854,7 +2877,11 @@ function preFiltrar(tipo, valor, btn) {
   if (c) c.textContent = n + ' na lista';
 }
 </script>
-<div class="pre-filtros"><span>Escopo:</span><button type="button" data-f="escopo" class="ativo" onclick="preFiltrar('escopo', 'todos', this)">Todos</button><button type="button" data-f="escopo" onclick="preFiltrar('escopo', 'disciplina', this)">Disciplinas</button><button type="button" data-f="escopo" onclick="preFiltrar('escopo', 'projeto', this)">Projetos (27)</button><span>Status:</span><button type="button" data-f="status" class="ativo" onclick="preFiltrar('status', 'todos', this)">Todos</button><button type="button" data-f="status" onclick="preFiltrar('status', 'rascunho', this)">Rascunho</button><button type="button" data-f="status" onclick="preFiltrar('status', 'aprovado', this)">Aprovado</button><button type="button" data-f="status" onclick="preFiltrar('status', 'executado', this)">Executado</button><span id="preFiltroConta">430 na lista</span></div>
+<div class="pre-filtros"><span>Escopo:</span><button type="button" data-f="escopo" class="ativo" onclick="preFiltrar('escopo', 'todos', this)">Todos</button><button type="button" data-f="escopo" onclick="preFiltrar('escopo', 'disciplina', this)">Disciplinas</button><button type="button" data-f="escopo" onclick="preFiltrar('escopo', 'projeto', this)">Projetos (27)</button><span>Status:</span><button type="button" data-f="status" class="ativo" onclick="preFiltrar('status', 'todos', this)">Todos</button><button type="button" data-f="status" onclick="preFiltrar('status', 'rascunho', this)">Rascunho</button><button type="button" data-f="status" onclick="preFiltrar('status', 'aprovado', this)">Aprovado</button><button type="button" data-f="status" onclick="preFiltrar('status', 'executado', this)">Executado</button><span id="preFiltroConta">431 na lista</span></div>
+<details class="pre-brief" data-escopo="disciplina" data-status="aprovado">
+<summary><span class="pre-status pre-aprovado">APROVADO</span>painel &middot; Sincronização do Painel do Ecossistema (correção mínima)<span class="pre-selo">FC1</span><span class="pre-meta">2026-12-19</span></summary>
+<div class="pre-corpo"><strong style="color:var(--texto);">Objetivo:</strong> Corrigir o mínimo na sincronização automática do Painel (`sincronizar_painel_auto.py` + 3 tarefas do Agendador) para que ela grave só na principal (main), não perca rodadas e avise quando falhar, mantendo o painel atual de pé até o painel novo (alvo futuro, depois da aprovação do Projeto Executivo v3 da FC1).<br><strong style="color:var(--texto);">Execu&ccedil;&atilde;o:</strong> Modelo: Opus 5.5 · Esforço: médio · Skill: nenhuma <span style="color:var(--ouro);">&#9888; tem decis&otilde;es em aberto</span><br><span style="font-family:var(--mono);font-size:11px;">3_Estudio/TMI_01_FC1_Fisica_Conceitual_1/_planejamento/_pre/PRE-painel-sincronizacao-2026-12-19.md</span><br><button type="button" class="pre-acao" onclick="prePromptAprovarSo('3_Estudio/TMI_01_FC1_Fisica_Conceitual_1/_planejamento/_pre/PRE-painel-sincronizacao-2026-12-19.md', this)">&#10003; Aprovar</button><button type="button" class="pre-acao" onclick="prePromptAprovar('3_Estudio/TMI_01_FC1_Fisica_Conceitual_1/_planejamento/_pre/PRE-painel-sincronizacao-2026-12-19.md', this)">&#10003; Aprovar e executar</button><button type="button" class="pre-acao" onclick="prePromptEditar('3_Estudio/TMI_01_FC1_Fisica_Conceitual_1/_planejamento/_pre/PRE-painel-sincronizacao-2026-12-19.md', this)">&#9998; Copiar prompt de edi&ccedil;&atilde;o</button><a class="pre-acao" style="text-decoration:none;display:inline-block;" href="vscode://file/G:/JA2026/3_Estudio/TMI_01_FC1_Fisica_Conceitual_1/_planejamento/_pre/PRE-painel-sincronizacao-2026-12-19.md" title="Abrir no VS Code">&#128196; Abrir o .md</a></div>
+</details>
 <details class="pre-brief" data-escopo="disciplina" data-status="aprovado">
 <summary><span class="pre-status pre-aprovado">APROVADO</span>projeto &middot; Projeto Executivo da versão 3 da FC1 (2027)<span class="pre-selo">FC1</span><span class="pre-meta">2026-12-19</span></summary>
 <div class="pre-corpo"><strong style="color:var(--texto);">Objetivo:</strong> Gerar o Projeto Executivo da **versão 3** da FC1 (ano letivo de 2027): a versão 2 (12/12/2026) mais os objetos<br><strong style="color:var(--texto);">Execu&ccedil;&atilde;o:</strong> Modelo: Opus 5 · Esforço: alto · Skill: nenhuma (gerador do Projeto Executivo)<br><span style="font-family:var(--mono);font-size:11px;">3_Estudio/TMI_01_FC1_Fisica_Conceitual_1/_planejamento/_pre/PRE-projeto-executivo-site-v3-fc1-2026-12-19.md</span><br><button type="button" class="pre-acao" onclick="prePromptAprovarSo('3_Estudio/TMI_01_FC1_Fisica_Conceitual_1/_planejamento/_pre/PRE-projeto-executivo-site-v3-fc1-2026-12-19.md', this)">&#10003; Aprovar</button><button type="button" class="pre-acao" onclick="prePromptAprovar('3_Estudio/TMI_01_FC1_Fisica_Conceitual_1/_planejamento/_pre/PRE-projeto-executivo-site-v3-fc1-2026-12-19.md', this)">&#10003; Aprovar e executar</button><button type="button" class="pre-acao" onclick="prePromptEditar('3_Estudio/TMI_01_FC1_Fisica_Conceitual_1/_planejamento/_pre/PRE-projeto-executivo-site-v3-fc1-2026-12-19.md', this)">&#9998; Copiar prompt de edi&ccedil;&atilde;o</button><a class="pre-acao" style="text-decoration:none;display:inline-block;" href="vscode://file/G:/JA2026/3_Estudio/TMI_01_FC1_Fisica_Conceitual_1/_planejamento/_pre/PRE-projeto-executivo-site-v3-fc1-2026-12-19.md" title="Abrir no VS Code">&#128196; Abrir o .md</a></div>
@@ -4575,7 +4602,7 @@ function preFiltrar(tipo, valor, btn) {
 <summary><span class="pre-status pre-rascunho">RASCUNHO</span>T02 · Imagens Temáticas (IT) v4 &middot; a imagem ilustra o texto<span class="pre-selo">FE1</span><span class="pre-meta">&mdash;</span></summary>
 <div class="pre-corpo"><strong style="color:var(--texto);">Objetivo:</strong> <br><strong style="color:var(--texto);">Execu&ccedil;&atilde;o:</strong> Modelo: Opus 5.5 · Esforço: médio<br><span style="font-family:var(--mono);font-size:11px;">3_Estudio/TMI_01_FE1_Fisica_Experimental_1/Trilhas/T02_Estatica_do_Ponto_Material/_pre/PRE-oa-t02-it-v4-imagem-fiel-ao-texto-fe1-2026-12-10.md</span><br><button type="button" class="pre-acao" onclick="prePromptAprovarSo('3_Estudio/TMI_01_FE1_Fisica_Experimental_1/Trilhas/T02_Estatica_do_Ponto_Material/_pre/PRE-oa-t02-it-v4-imagem-fiel-ao-texto-fe1-2026-12-10.md', this)">&#10003; Aprovar</button><button type="button" class="pre-acao" onclick="prePromptAprovar('3_Estudio/TMI_01_FE1_Fisica_Experimental_1/Trilhas/T02_Estatica_do_Ponto_Material/_pre/PRE-oa-t02-it-v4-imagem-fiel-ao-texto-fe1-2026-12-10.md', this)">&#10003; Aprovar e executar</button><button type="button" class="pre-acao" onclick="prePromptEditar('3_Estudio/TMI_01_FE1_Fisica_Experimental_1/Trilhas/T02_Estatica_do_Ponto_Material/_pre/PRE-oa-t02-it-v4-imagem-fiel-ao-texto-fe1-2026-12-10.md', this)">&#9998; Copiar prompt de edi&ccedil;&atilde;o</button><a class="pre-acao" style="text-decoration:none;display:inline-block;" href="vscode://file/G:/JA2026/3_Estudio/TMI_01_FE1_Fisica_Experimental_1/Trilhas/T02_Estatica_do_Ponto_Material/_pre/PRE-oa-t02-it-v4-imagem-fiel-ao-texto-fe1-2026-12-10.md" title="Abrir no VS Code">&#128196; Abrir o .md</a></div>
 </details>
-<p style="font-size:12px;color:var(--texto-sub);margin:12px 0 0;line-height:1.6;"><strong>430 Instru&ccedil;&atilde;o(&otilde;es) Inicial(is) &middot; 69 aguardando aprova&ccedil;&atilde;o.</strong> Lista gerada do disco pelo <span style="font-family:var(--mono);">atualizar_painel.py</span> &mdash; os <span style="font-family:var(--mono);">.md</span> ficam no reposit&oacute;rio de produ&ccedil;&atilde;o (o link "Abrir o .md" abre no VS Code, precisa do VS Code instalado na m&aacute;quina).</p>
+<p style="font-size:12px;color:var(--texto-sub);margin:12px 0 0;line-height:1.6;"><strong>431 Instru&ccedil;&atilde;o(&otilde;es) Inicial(is) &middot; 69 aguardando aprova&ccedil;&atilde;o.</strong> Lista gerada do disco pelo <span style="font-family:var(--mono);">atualizar_painel.py</span> &mdash; os <span style="font-family:var(--mono);">.md</span> ficam no reposit&oacute;rio de produ&ccedil;&atilde;o (o link "Abrir o .md" abre no VS Code, precisa do VS Code instalado na m&aacute;quina).</p>
 <!-- AUTO:PREPLANEJAMENTO:FIM -->
       </section>
     </div>
